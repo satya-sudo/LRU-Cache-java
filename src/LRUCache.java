@@ -67,6 +67,7 @@ public class LRUCache {
             map.remove(tail.key);
             removeNode(tail);
         }
+        map.put(key, newNode);
         addToHead(newNode);
     }
 }
