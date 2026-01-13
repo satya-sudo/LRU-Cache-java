@@ -1,11 +1,11 @@
-public class Node {
-    int key;
-    int value;
+public class Node<K, V> {
+    K key;
+    V value;
 
-    Node prev;
-    Node next;
+    Node<K,V> prev;
+    Node<K,V> next;
 
-    public Node(int key, int value) {
+    public Node(K key, V value) {
         this.key = key;
         this.value = value;
     }
