@@ -2,19 +2,19 @@
 import java.util.HashMap;
 import java.util.Map;
 
-public class LRUCache {
+public class LRUCache<K,V> {
     private final int capacity;
-    private final Map<Integer,Node> map;
+    private final Map<K,Node<K,V>> map;
 
-    private Node head;
-    private Node tail;
+    private Node<K,V> head;
+    private Node<K,V> tail;
 
     public LRUCache(int capacity) {
         this.capacity = capacity;
         this.map = new HashMap<>();
     }
 
-    private void addToHead(Node node) {
+    private void addToHead(Node<K,V> node) {
         node.prev = null;
         node.next = head;
 
@@ -27,7 +27,7 @@ public class LRUCache {
             tail = node;
         }
     }
-    private void removeNode(Node node) {
+    private void removeNode(Node<K,V> node) {
         if (node.prev !=  null) {
             node.prev.next =  node.next;
         } else {
@@ -41,28 +41,28 @@ public class LRUCache {
         }
     }
 
-    private void moveToHead(Node node) {
+    private void moveToHead(Node<K,V> node) {
         removeNode(node);
         addToHead(node);
     }
 
-    public int get(int key) {
-        Node node = map.get(key);
+    public V get(K key) {
+        Node<K,V> node = map.get(key);
         if (node == null) {
-            return -1;
+            return null;
         }
         moveToHead(node);
         return node.value;  
     }
 
-    public void put(int key , int value) {
-        Node node = map.get(key);
+    public void put(K key , V value) {
+        Node<K,V> node = map.get(key);
         if (node != null) {
             node.value =  value;
             moveToHead(node);
             return;
         }
-        Node newNode =  new Node(key, value);
+        Node<K,V> newNode =  new Node<>(key, value);
         if (map.size() == capacity) {
             map.remove(tail.key);
             removeNode(tail);
